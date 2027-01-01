@@ -1,0 +1,14 @@
+# For the examples and CI. A crate that depends on this one uses its own config.
+[build]
+target = "thumbv6m-none-eabi"
+
+[target.thumbv6m-none-eabi]
+rustflags = ["-C", "link-arg=-Tlink.x"]
+
+[alias]
+# The drivers' arithmetic, tested on the PC, whatever the PC.
+test-pc = "test --lib --target host-tuple --features samd21g -p samd21-embassy-time -p samd21-embassy-usb"
+# Clippy on those tests. The code for the chip is linted by a plain
+# `cargo clippy --workspace`: the two cannot be built together, because the
+# tests take their critical section from std and the examples from the core.
+clippy-pc = "clippy --lib --tests --target host-tuple --features samd21g -p samd21-embassy-time -p samd21-embassy-usb -- -D warnings"

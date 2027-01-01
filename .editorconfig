@@ -1,0 +1,15 @@
+# Read by RustRover, VS Code (with the EditorConfig extension) and most
+# editors: LF line endings and a final newline everywhere, as rustfmt and git
+# expect.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml}]
+indent_size = 2
