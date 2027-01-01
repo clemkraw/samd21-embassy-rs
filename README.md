@@ -20,12 +20,12 @@
     <img src="https://img.shields.io/badge/runtime-Embassy-blue?style=flat-square" alt="Embassy">
     <img src="https://img.shields.io/badge/chip-SAMD21_(Cortex--M0%2B)-blueviolet?style=flat-square" alt="SAMD21">
     <img src="https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License">
-    <a href="https://crates.io/crates/samd21-embassy-time"><img src="https://img.shields.io/crates/v/samd21-embassy-time?style=flat-square&label=samd21-embassy-time" alt="samd21-embassy-time on crates.io"></a>
-    <a href="https://crates.io/crates/samd21-embassy-usb"><img src="https://img.shields.io/crates/v/samd21-embassy-usb?style=flat-square&label=samd21-embassy-usb" alt="samd21-embassy-usb on crates.io"></a>
+    <a href="https://crates.io/crates/samd21-embassy-time"><img src="https://img.shields.io/crates/v/samd21-embassy-time?style=flat-square&cacheSeconds=3600&label=samd21-embassy-time" alt="samd21-embassy-time on crates.io"></a>
+    <a href="https://crates.io/crates/samd21-embassy-usb"><img src="https://img.shields.io/crates/v/samd21-embassy-usb?style=flat-square&cacheSeconds=3600&label=samd21-embassy-usb" alt="samd21-embassy-usb on crates.io"></a>
   </p>
 </div>
 
-> **Two independent crates on `atsamd-hal`, for any SAMD21 board** - Arduino MKR, Nano 33 IoT and Zero, Adafruit Feather M0, Seeed XIAO. Take one, the other, or both. No C, no Arduino core, no operating system.
+> **Two independent crates on `atsamd-hal`, for any SAMD21 board** - Arduino MKR, Nano 33 IoT and Zero, Adafruit Feather M0, Seeed XIAO. No C, no Arduino core, no operating system.
 
 ---
 
