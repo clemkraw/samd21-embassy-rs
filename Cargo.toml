@@ -1,0 +1,16 @@
+[workspace]
+# Dependency versions chosen to fit `rust-version`.
+resolver = "3"
+members = ["samd21-embassy-time", "samd21-embassy-usb", "examples"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/clemkraw/samd21-embassy-rs"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = 2
