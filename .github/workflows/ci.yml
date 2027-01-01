@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: thumbv6m-none-eabi
+          components: clippy, rustfmt
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Every SAMD21 variant
+        run: |
+          for chip in samd21e samd21el samd21g samd21gl samd21j; do
+            cargo build -p samd21-embassy-time -p samd21-embassy-usb --features "$chip"
+          done
+
+      - name: Examples, linked for the chip
+        run: cargo build --release -p samd21-embassy-examples
+
+      - name: Clippy
+        run: |
+          cargo clippy --workspace -- -D warnings
+          cargo clippy-pc
+
+      - name: Tests on the PC
+        run: cargo test-pc
+
+      - name: Docs
+        run: cargo doc -p samd21-embassy-time -p samd21-embassy-usb --features samd21g --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88
+        with:
+          targets: thumbv6m-none-eabi
+      - run: cargo build -p samd21-embassy-time -p samd21-embassy-usb --features samd21g
