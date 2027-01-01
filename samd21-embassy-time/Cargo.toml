@@ -1,0 +1,37 @@
+[package]
+name = "samd21-embassy-time"
+version = "0.1.0"
+description = "An embassy-time driver for the SAMD21, on its RTC: Embassy timers on any SAMD21 board (Arduino MKR, Feather M0, XIAO, Nano 33 IoT...)"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["embassy", "samd21", "atsamd", "embedded", "no-std"]
+categories = ["embedded", "hardware-support", "no-std", "asynchronous"]
+
+[package.metadata.docs.rs]
+features = ["samd21g"]
+default-target = "thumbv6m-none-eabi"
+targets = ["thumbv6m-none-eabi"]
+
+[features]
+# The chip, forwarded to atsamd-hal. Optional: if your application or board
+# crate already selects it on atsamd-hal, you need none of these.
+samd21e = ["atsamd-hal/samd21e"]
+samd21el = ["atsamd-hal/samd21el"]
+samd21g = ["atsamd-hal/samd21g"]
+samd21gl = ["atsamd-hal/samd21gl"]
+samd21j = ["atsamd-hal/samd21j"]
+
+[dependencies]
+atsamd-hal = { version = "0.23.4", default-features = false }
+critical-section = "1.2"
+# The tick rate is the driver's to set: the RTC counts the 32.768 kHz clock,
+# so a tick is one cycle of it and no rescaling is ever needed.
+embassy-time-driver = { version = "0.2.2", features = ["tick-hz-32_768"] }
+embassy-time-queue-utils = "0.3.2"
+
+[dev-dependencies]
+# The tests run on the PC, where the critical section comes from std.
+critical-section = { version = "1.2", features = ["std"] }
